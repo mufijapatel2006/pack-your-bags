@@ -1,0 +1,122 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="AdminMaster.master.cs" Inherits="AdminMaster" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head id="Head1" runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Suite | Pack your Bags</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+
+    <asp:ContentPlaceHolder id="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo-icon"><i class="fa-solid fa-compass"></i></div>
+                <div>
+                    <h2>Pack your <span>Bags</span></h2>
+                    <span class="sub">Dynamic CMS Suite</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Overview</div>
+                <a href="AdminDashboard.aspx" class='admin-nav-item <%: NavActive("AdminDashboard.aspx") %>'>
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard
+                </a>
+
+                <div class="nav-section-title">Tour Operations</div>
+                <a href="AdminTours.aspx" class='admin-nav-item <%: NavActive("AdminTours.aspx") %>'>
+                    <i class="fa-solid fa-map-location-dot"></i> Manage Tours
+                    <span class="nav-count-pill"><%: CountTours %></span>
+                </a>
+                <a href="AdminBookings.aspx" class='admin-nav-item <%: NavActive("AdminBookings.aspx") %>'>
+                    <i class="fa-solid fa-ticket"></i> Bookings
+                    <span class="nav-count-pill"><%: CountBookings %></span>
+                </a>
+                <a href="AdminHotels.aspx" class='admin-nav-item <%: NavActive("AdminHotels.aspx") %>'>
+                    <i class="fa-solid fa-hotel"></i> Hotels &amp; Stays
+                    <span class="nav-count-pill"><%: CountHotels %></span>
+                </a>
+                <a href="AdminEvents.aspx" class='admin-nav-item <%: NavActive("AdminEvents.aspx") %>'>
+                    <i class="fa-solid fa-calendar-star"></i> Events &amp; Retreats
+                    <span class="nav-count-pill"><%: CountEvents %></span>
+                </a>
+                <a href="AdminCoupons.aspx" class='admin-nav-item <%: NavActive("AdminCoupons.aspx") %>'>
+                    <i class="fa-solid fa-tags"></i> Promo Coupons
+                    <span class="nav-count-pill"><%: CountCoupons %></span>
+                </a>
+                <a href="AdminGallery.aspx" class='admin-nav-item <%: NavActive("AdminGallery.aspx") %>'>
+                    <i class="fa-solid fa-images"></i> Photo Gallery
+                </a>
+
+                <div class="nav-section-title">Customer Engagement</div>
+                <a href="AdminContacts.aspx" class='admin-nav-item <%: NavActive("AdminContacts.aspx") %>'>
+                    <i class="fa-solid fa-envelope-open-text"></i> Inquiries
+                    <span class="nav-count-pill"><%: CountContacts %></span>
+                </a>
+                <a href="AdminFeedback.aspx" class='admin-nav-item <%: NavActive("AdminFeedback.aspx") %>'>
+                    <i class="fa-solid fa-star"></i> Guest Reviews
+                    <span class="nav-count-pill"><%: CountFeedback %></span>
+                </a>
+
+                <div class="nav-section-title">Website CMS &amp; Security</div>
+                <a href="AdminSettings.aspx" class='admin-nav-item <%: NavActive("AdminSettings.aspx") %>'>
+                    <i class="fa-solid fa-sliders"></i> Site CMS &amp; Slides
+                </a>
+                <a href="AdminUsers.aspx" class='admin-nav-item <%: NavActive("AdminUsers.aspx") %>'>
+                    <i class="fa-solid fa-users-gear"></i> Admin Users
+                </a>
+                <a href="PR HomePage.aspx" target="_blank" class="admin-nav-item">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Website
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="admin-user-badge">
+                    <div class="admin-avatar"><asp:Literal ID="litAvatarChar" runat="server">A</asp:Literal></div>
+                    <div class="admin-details">
+                        <h4><asp:Literal ID="litAdminUser" runat="server">Administrator</asp:Literal></h4>
+                        <p>Authorized Admin</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="topbar-left">
+                    <button type="button" class="sidebar-toggle-btn" onclick="document.getElementById('adminSidebar').classList.toggle('open')">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="topbar-title">
+                        <h1><asp:ContentPlaceHolder ID="cphPageTitle" runat="server">Admin Dashboard</asp:ContentPlaceHolder></h1>
+                    </div>
+                </div>
+
+                <div class="topbar-actions">
+                    <a href="PR HomePage.aspx" target="_blank" class="btn-web-link">
+                        <i class="fa-solid fa-globe"></i> View Website
+                    </a>
+                    <a href="Logout.aspx" class="btn-logout">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </a>
+                </div>
+            </header>
+
+            <main class="admin-content">
+                <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server">
+                </asp:ContentPlaceHolder>
+            </main>
+        </div>
+    </form>
+</body>
+</html>

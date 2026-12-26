@@ -1,0 +1,191 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="MasterPage3.master.cs" Inherits="MasterPage3" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head id="Head1" runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: (BrandName + " " + BrandAccent).Trim() %> | Tours &amp; Travels Management System</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="css/site.css" />
+
+    <asp:ContentPlaceHolder id="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <!-- Dynamic Promo Announcement Bar -->
+        <% if (!string.IsNullOrEmpty(AnnouncementText)) { %>
+        <div class="promo-strip">
+            <span class="promo-pill"><i class="fa-solid fa-bolt"></i> Hot Deal</span>
+            <span><%: AnnouncementText %></span>
+            <% if (!string.IsNullOrEmpty(AnnouncementCode)) { %>
+            <button type="button" class="promo-copy-btn" onclick="copyPromoCode('<%: DbHelper.SafeJs(AnnouncementCode) %>')">
+                <i class="fa-regular fa-copy"></i> <%: AnnouncementCode %>
+            </button>
+            <% } %>
+        </div>
+        <% } %>
+
+        <!-- Top Contact / Social Bar -->
+        <div class="top-bar">
+            <div class="top-bar-inner">
+                <div class="top-bar-left">
+                    <span><i class="fa-solid fa-phone"></i> <%: Phone1 %></span>
+                    <span><i class="fa-solid fa-envelope"></i> <%: Email1 %></span>
+                    <span><i class="fa-solid fa-clock"></i> <%: WorkingHours %></span>
+                </div>
+                <div class="top-bar-right">
+                    <a href="TrackBooking.aspx"><i class="fa-solid fa-magnifying-glass-location"></i> Track Booking</a>
+                    <a href="<%: InstagramUrl %>" target="_blank" rel="noopener" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="<%: FacebookUrl %>" target="_blank" rel="noopener" title="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="<%: TwitterUrl %>" target="_blank" rel="noopener" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="<%: YoutubeUrl %>" target="_blank" rel="noopener" title="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sticky Glass Navbar -->
+        <header class="site-header">
+            <div class="nav-container">
+                <a href="PR HomePage.aspx" class="brand-logo">
+                    <div class="brand-icon">
+                        <i class="fa-solid fa-plane-departure"></i>
+                    </div>
+                    <div class="brand-text">
+                        <h1><%: BrandName %> <span><%: BrandAccent %></span></h1>
+                        <p><%: BrandTagline %></p>
+                    </div>
+                </a>
+
+                <ul class="nav-menu" id="mainNavMenu">
+                    <li><a href="PR HomePage.aspx" class='nav-link <%: IsActive("PR HomePage.aspx") %>'><i class="fa-solid fa-house"></i> Home</a></li>
+                    <li><a href="PR Services.aspx" class='nav-link <%: IsActive("PR Services.aspx") %>'><i class="fa-solid fa-map-location-dot"></i> Packages</a></li>
+                    <li><a href="PR Hotel.aspx" class='nav-link <%: IsActive("PR Hotel.aspx") %>'><i class="fa-solid fa-hotel"></i> Stays</a></li>
+                    <li><a href="PR Galary.aspx" class='nav-link <%: IsActive("PR Galary.aspx") %>'><i class="fa-solid fa-images"></i> Gallery</a></li>
+                    <li><a href="PR About us.aspx" class='nav-link <%: IsActive("PR About us.aspx") %>'><i class="fa-solid fa-circle-info"></i> About</a></li>
+                    <li><a href="PR Contact.aspx" class='nav-link <%: IsActive("PR Contact.aspx") %>'><i class="fa-solid fa-envelope"></i> Contact</a></li>
+                    <li><a href="feedback.aspx" class='nav-link <%: IsActive("feedback.aspx") %>'><i class="fa-solid fa-star"></i> Reviews</a></li>
+                    <li><a href="TrackBooking.aspx" class='nav-link <%: IsActive("TrackBooking.aspx") %>'><i class="fa-solid fa-route"></i> Track</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button type="button" class="nav-wishlist-btn" onclick="openWishlistDrawer()" title="Saved Tours">
+                        <i class="fa-solid fa-heart"></i>
+                        <span class="wishlist-badge" id="navWishlistCount" style="display:none;">0</span>
+                    </button>
+                    <a href="PR_Booking.aspx" class="nav-cta-btn"><i class="fa-solid fa-ticket"></i> Book Tour</a>
+                    <a href="login.aspx" class="nav-admin-btn" title="Admin Portal"><i class="fa-solid fa-user-shield"></i> <span>Admin</span></a>
+                    <button type="button" class="mobile-menu-toggle" onclick="toggleMobileNav()" aria-label="Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dynamic Content Placeholder -->
+        <div class="page-container">
+            <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+        <!-- Dynamic Footer -->
+        <footer class="site-footer">
+            <div class="footer-container">
+                <div class="footer-col footer-about">
+                    <div class="brand-logo" style="margin-bottom: 16px;">
+                        <div class="brand-icon" style="width: 38px; height: 38px; font-size: 16px;">
+                            <i class="fa-solid fa-plane-departure"></i>
+                        </div>
+                        <div class="brand-text">
+                            <h2 style="color: #ffffff; font-size: 20px;"><%: BrandName %> <span><%: BrandAccent %></span></h2>
+                        </div>
+                    </div>
+                    <p><%: FooterAbout %></p>
+                    <div class="footer-social-links">
+                        <a href="<%: InstagramUrl %>" target="_blank" rel="noopener" class="social-icon-btn"><i class="fab fa-instagram"></i></a>
+                        <a href="<%: TwitterUrl %>" target="_blank" rel="noopener" class="social-icon-btn"><i class="fab fa-twitter"></i></a>
+                        <a href="<%: FacebookUrl %>" target="_blank" rel="noopener" class="social-icon-btn"><i class="fab fa-facebook-f"></i></a>
+                        <a href="<%: LinkedinUrl %>" target="_blank" rel="noopener" class="social-icon-btn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="<%: YoutubeUrl %>" target="_blank" rel="noopener" class="social-icon-btn"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Explore</h3>
+                    <ul class="footer-links">
+                        <li><a href="PR HomePage.aspx"><i class="fa-solid fa-chevron-right"></i> Home Page</a></li>
+                        <li><a href="PR Services.aspx"><i class="fa-solid fa-chevron-right"></i> Tour Packages</a></li>
+                        <li><a href="PR Hotel.aspx"><i class="fa-solid fa-chevron-right"></i> Luxury Stays</a></li>
+                        <li><a href="PR_Booking.aspx"><i class="fa-solid fa-chevron-right"></i> Online Booking</a></li>
+                        <li><a href="TrackBooking.aspx"><i class="fa-solid fa-chevron-right"></i> Track My Booking</a></li>
+                        <li><a href="PR Galary.aspx"><i class="fa-solid fa-chevron-right"></i> Photo Gallery</a></li>
+                        <li><a href="PR About us.aspx"><i class="fa-solid fa-chevron-right"></i> About Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Popular Tours</h3>
+                    <ul class="footer-links">
+                        <asp:Repeater ID="rptFooterTours" runat="server">
+                            <ItemTemplate>
+                                <li>
+                                    <a href='TourDetails.aspx?id=<%# Eval("si") %>'>
+                                        <i class="fa-solid fa-location-dot"></i> <%# DbHelper.SafeHtml(Eval("sn")) %>
+                                    </a>
+                                </li>
+                            </ItemTemplate>
+                        </asp:Repeater>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Stay Updated</h3>
+                    <p style="font-size: 13.5px; margin-bottom: 10px;">Subscribe for exclusive holiday offers, seasonal discounts, and new destination drops.</p>
+                    <div class="footer-newsletter-box">
+                        <asp:TextBox ID="txtNewsletterEmail" runat="server" TextMode="Email" placeholder="Enter your email" CssClass="footer-newsletter-input" />
+                        <asp:Button ID="btnSubscribe" runat="server" Text="Join" CssClass="footer-newsletter-btn" OnClick="btnSubscribe_Click" CausesValidation="false" />
+                    </div>
+                    <asp:Label ID="lblNewsletterMsg" runat="server" Visible="false" style="display:block; font-size:12.5px; margin-top:8px;" />
+
+                    <ul class="footer-links" style="margin-top: 18px;">
+                        <li style="color:#cbd5e1; font-size:13px;"><i class="fa-solid fa-phone-volume" style="color:var(--accent); margin-right:6px;"></i> <%: Phone1 %></li>
+                        <li style="color:#cbd5e1; font-size:13px;"><i class="fa-solid fa-envelope" style="color:var(--accent); margin-right:6px;"></i> <%: Email2 %></li>
+                        <li style="margin-top:8px;"><a href="login.aspx" style="color:#cbd5e1; font-size:12.5px; text-decoration:underline;"><i class="fa-solid fa-lock"></i> Authorized Admin Access</a></li>
+                    </ul>
+                </div>
+            </div>
+
+        </footer>
+
+        <!-- Wishlist Slide-out Drawer -->
+        <div id="wishlistBackdrop" class="wishlist-drawer-backdrop" onclick="closeWishlistDrawer()"></div>
+        <aside id="wishlistDrawer" class="wishlist-drawer" aria-label="Saved Tours">
+            <div class="wishlist-drawer-head">
+                <h3 style="font-size:18px; font-weight:800; color:#0f172a;"><i class="fa-solid fa-heart" style="color:#e11d48; margin-right:6px;"></i> Saved Tours</h3>
+                <button type="button" onclick="closeWishlistDrawer()" style="background:none; border:none; font-size:24px; cursor:pointer; color:#64748b;">&times;</button>
+            </div>
+            <div id="wishlistDrawerBody" class="wishlist-drawer-body"></div>
+        </aside>
+
+        <!-- Floating Quick Action Buttons -->
+        <button type="button" id="btnScrollTop" class="fab-scroll-top" onclick="scrollToTop()" title="Back to Top">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+        <a href="https://wa.me/<%: WhatsappNumber %>?text=Hi%20I%20would%20like%20to%20plan%20a%20tour%20package" target="_blank" rel="noopener" class="fab-whatsapp" title="Chat on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </form>
+
+    <script src="js/site.js"></script>
+</body>
+</html>

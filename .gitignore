@@ -1,0 +1,11 @@
+_legacy_archive/
+.vs/
+.vscode/
+bin/
+obj/
+*.user
+*.suo
+*.log
+*.bak
+App_Data/*.mdf
+App_Data/*.ldf
